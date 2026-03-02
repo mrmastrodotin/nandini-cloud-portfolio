@@ -126,3 +126,20 @@ document.querySelectorAll('.nav-links a').forEach(link => {
         navLinks.classList.remove('active');
     });
 });
+
+// Certificates Accordion
+const certItems = document.querySelectorAll('.cert-item');
+
+certItems.forEach(item => {
+    const header = item.querySelector('.cert-header');
+    header.addEventListener('click', () => {
+        // Optional: close others
+        certItems.forEach(other => {
+            if (other !== item) {
+                other.classList.remove('active');
+            }
+        });
+
+        item.classList.toggle('active');
+    });
+});

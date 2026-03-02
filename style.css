@@ -1067,6 +1067,69 @@ body {
     border-radius: 4px;
 }
 
+/* Certificate Accordion */
+.cert-accordion {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.cert-item {
+    border-radius: 12px;
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+.cert-header {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 1.5rem;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+.cert-header:hover {
+    background: rgba(255, 255, 255, 0.03);
+}
+
+.cert-info {
+    flex-grow: 1;
+}
+
+.cert-toggle {
+    color: var(--text-muted);
+    transition: transform 0.3s ease;
+}
+
+.cert-body {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease-out, padding 0.4s ease-out;
+    background: rgba(0, 0, 0, 0.2);
+    padding: 0 1.5rem;
+}
+
+.cert-item.active .cert-header {
+    background: rgba(0, 188, 212, 0.05);
+}
+
+.cert-item.active .cert-toggle {
+    transform: rotate(180deg);
+    color: var(--accent-cyan);
+}
+
+.cert-item.active .cert-body {
+    max-height: 600px;
+    padding: 0 1.5rem 1.5rem 1.5rem;
+}
+
+.cert-body embed,
+.cert-body img {
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
 /* =========================================================================
    FOOTER
 ========================================================================= */
